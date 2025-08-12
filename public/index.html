@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commute Optimizer - Smart Commute Planning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-route"></i>
+                    <h1>Commute Optimizer</h1>
+                </div>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Monitoring Inactive</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Setup Section -->
+            <section class="setup-section" id="setupSection">
+                <div class="card">
+                    <h2><i class="fas fa-cog"></i> Setup Your Commute</h2>
+                    <form id="commuteForm" class="commute-form">
+                        <div class="form-group">
+                            <label for="origin">Starting Location</label>
+                            <input type="text" id="origin" name="origin" placeholder="e.g., Office Address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="destination">Destination</label>
+                            <input type="text" id="destination" name="destination" placeholder="e.g., Home Address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email for Alerts</label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bufferTime">Buffer Time (minutes)</label>
+                            <select id="bufferTime" name="bufferTime">
+                                <option value="5">5 minutes</option>
+                                <option value="10" selected>10 minutes</option>
+                                <option value="15">15 minutes</option>
+                                <option value="20">20 minutes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredMode">Preferred Transport Mode</label>
+                            <select id="preferredMode" name="preferredMode">
+                                <option value="driving">Driving</option>
+                                <option value="public_transit">Public Transit</option>
+                                <option value="rideshare">Rideshare</option>
+                                <option value="biking">Biking</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Monitoring
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section class="dashboard-section" id="dashboardSection" style="display: none;">
+                <div class="dashboard-grid">
+                    <!-- Current Status -->
+                    <div class="card status-card">
+                        <h3><i class="fas fa-clock"></i> Current Status</h3>
+                        <div class="status-content">
+                            <div class="current-time" id="currentTime">--:--</div>
+                            <div class="monitoring-status" id="monitoringStatus">Not Monitoring</div>
+                        </div>
+                    </div>
+
+                    <!-- Optimal Departure -->
+                    <div class="card departure-card">
+                        <h3><i class="fas fa-calendar-check"></i> Optimal Departure</h3>
+                        <div class="departure-content">
+                            <div class="departure-time" id="optimalDeparture">--:--</div>
+                            <div class="departure-status" id="departureStatus">Calculating...</div>
+                        </div>
+                    </div>
+
+                    <!-- Traffic Conditions -->
+                    <div class="card traffic-card">
+                        <h3><i class="fas fa-car"></i> Traffic Conditions</h3>
+                        <div class="traffic-content">
+                            <div class="traffic-condition" id="trafficCondition">--</div>
+                            <div class="traffic-details">
+                                <span id="estimatedTime">-- min</span>
+                                <span id="trafficDelay">-- min delay</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transit Status -->
+                    <div class="card transit-card">
+                        <h3><i class="fas fa-bus"></i> Public Transit</h3>
+                        <div class="transit-content">
+                            <div class="transit-status" id="transitStatus">--</div>
+                            <div class="transit-details">
+                                <span id="transitDelay">-- min delay</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternative Suggestions -->
+                <div class="card alternatives-card" id="alternativesCard" style="display: none;">
+                    <h3><i class="fas fa-lightbulb"></i> Alternative Suggestions</h3>
+                    <div class="alternatives-list" id="alternativesList">
+                        <!-- Alternatives will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Alert Section -->
+                <div class="alert-section" id="alertSection" style="display: none;">
+                    <div class="alert-card">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h3>Time to Leave!</h3>
+                            <p>Traffic conditions suggest you should depart now to avoid delays.</p>
+                            <button class="btn btn-secondary" onclick="dismissAlert()">
+                                <i class="fas fa-check"></i> Got it!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="stopMonitoring()">
+                        <i class="fas fa-stop"></i> Stop Monitoring
+                    </button>
+                    <button class="btn btn-outline" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Commute Optimizer. Smart commute planning for stress-free travel.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
